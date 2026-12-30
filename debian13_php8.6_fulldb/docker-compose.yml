@@ -1,0 +1,203 @@
+# sudo docker-compose build
+# sudo docker-compose up
+# sudo docker-compose up --build
+
+# Subir em background
+# sudo docker-compose -f docker-compose.yml up -d
+
+# How use iterative mode container
+# sudo docker-compose exec apache_php bash
+
+#Purging All Unused or Dangling Images, Containers, Volumes, and Networks
+#sudo docker system prune -a
+
+services:
+
+  # ==========================================
+  # PostgreSQL + pgAdmin 4
+  # ==========================================
+  postgres:
+    image: postgres
+    container_name: postgres
+    restart: always
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres_database:/var/lib/postgresql/data:rw # Persistência dos dados do PostgreSQL
+      #- ./logs:/var/log/postgresql:rw # Descomente junto com o 'command' abaixo se quiser log em arquivo
+      #- ./config/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+    #command:
+      #- "postgres"
+      #- "-c"
+      #- "logging_collector=on"
+      #- "-c"
+      #- "log_directory=/var/log/postgresql"
+      #- "-c"
+      #- "log_filename=postgresql.log"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - formdin-network
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgAdmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: user@domain.com
+      PGADMIN_DEFAULT_PASSWORD: 123456
+      PGADMIN_REPLACE_SERVERS_ON_STARTUP: "True"
+    ports:
+      - "8082:80" # Porta 8082 para não conflitar com Adminer (8080) nem Mongo Express (8081)
+    volumes:
+      - ./config/servers.json:/pgadmin4/servers.json:ro
+    networks:
+      - formdin-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ==========================================
+  # MariaDB + phpMyAdmin + Adminer
+  # ==========================================
+  mariadb:
+    image: mariadb:lts
+    container_name: mariadb
+    restart: on-failure
+    environment:
+      #MYSQL_ALLOW_EMPTY_PASSWORD: 1
+      MARIADB_ROOT_PASSWORD: p123456
+      MARIADB_DATABASE: mybb
+      MARIADB_USER: mybb
+      MARIADB_PASSWORD: mybb
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mariadb_database:/var/lib/mysql:rw # Persistência dos dados do MariaDB
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 10s
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - formdin-network
+
+  adminer:
+    image: adminer
+    container_name: adminer
+    restart: always
+    ports:
+      - "8080:8080"
+    networks:
+      - formdin-network
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  phpmyadmin:
+    image: phpmyadmin
+    container_name: phpmyadmin
+    restart: always
+    environment:
+      PMA_ARBITRARY: 1
+      PMA_HOST: mariadb
+    ports:
+      - "9090:80"
+    networks:
+      - formdin-network
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  # ==========================================
+  # MongoDB + Mongo Express
+  # ==========================================
+  mongo:
+    image: mongo
+    container_name: mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: p123456
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./mongo_database:/data/db:rw # Persistência dos dados do MongoDB
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')", "--quiet"]
+      start_period: 10s
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - formdin-network
+
+  mongo-express:
+    image: mongo-express
+    container_name: mongo_express
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: root
+      ME_CONFIG_MONGODB_ADMINPASSWORD: p123456
+      ME_CONFIG_MONGODB_URL: mongodb://root:p123456@mongo:27017/
+      ME_CONFIG_BASICAUTH_ENABLED: "true"
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: 123456
+    networks:
+      - formdin-network
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  # ==========================================
+  # Apache 2 + PHP 8.6 (Debian 13)
+  # ==========================================
+  apache_php:
+    build:
+      dockerfile: debian13_apache_php86_fulldb.Dockerfile
+      context: .
+    image: debian13_apache_php86_fulldb:last
+    container_name: debian13_apache_php86_fulldb
+    restart: always
+    ports:
+      - "80:80" # Porta para acessar o Apache com HTTP
+      - "443:443" # Porta para acessar o Apache com HTTPS
+      - "9003:9003" # Porta para o Xdebug (padrão na versão 3)
+    networks:
+      - formdin-network
+    volumes:
+      - ./config/php-apache.ini:/etc/php/8.6/apache2/php.ini
+      - ./config/php-cli.ini:/etc/php/8.6/cli/php.ini
+      - ./config/xdebug.ini:/etc/php/8.6/apache2/conf.d/20-xdebug.ini
+      - ./config/apache_default.conf:/etc/apache2/sites-enabled/000-default.conf
+      - ./www:/var/www/html:rw # Caminho relativo da pasta www (DOCUMENT_ROOT)
+      - ./logs:/var/log/apache2:rw # Caminho relativo da pasta de logs do Apache
+    environment:
+      XDEBUG_CONFIG: "client_host=host.docker.internal" # Define o IP do host para depuração
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mariadb:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+
+
+networks:
+  formdin-network:
+    driver: bridge
