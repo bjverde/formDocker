@@ -33,6 +33,7 @@ Escolha a pasta que melhor atende ao seu projeto:
 | Pasta | Sistema / PHP | Bancos / Serviços Incluídos | Documentação |
 | :--- | :--- | :--- | :--- |
 | **`debian13_php8.6_pgsql`** | Debian 13 + PHP 8.6 | Drivers PDO (PgSQL, MySQL, SQLite, SQL Server via PIE, MongoDB) + Containers **PostgreSQL** e **pgAdmin 4** | [README](debian13_php8.6_pgsql/README.md) |
+| **`debian13_php8.6_mariadb`** | Debian 13 + PHP 8.6 | Drivers PDO (MySQL/MariaDB, PgSQL, SQLite, SQL Server via PIE, MongoDB) + Containers **MariaDB LTS**, **phpMyAdmin** e **Adminer** | [README](debian13_php8.6_mariadb/README.md) |
 | **`debian13_php8.5_pgsql`** | Debian 13 + PHP 8.5 | Drivers PDO (PgSQL, MySQL, SQLite, SQL Server, MongoDB) + Containers **PostgreSQL** e **pgAdmin 4** | [README](debian13_php8.5_pgsql/README.md) |
 | **`debian13_php8.5_mssql`** | Debian 13 + PHP 8.5 | Drivers PDO (SQL Server ODBC 18 / `sqlsrv` 5.13, PgSQL, MySQL, SQLite, MongoDB) | [README](debian13_php8.5_mssql/README.md) |
 | **`adianti_debian12_php8.2`** | Debian 12 + PHP 8.2 | Ambiente gabarito Adianti com drivers PDO (MySQL, PgSQL, SQLite, SQL Server, MongoDB) | [README](adianti_debian12_php8.2/README.md) |
@@ -75,6 +76,7 @@ Tailored for projects built with:
 | Folder | OS / PHP | Included Drivers & Services | Docs |
 | :--- | :--- | :--- | :--- |
 | **`debian13_php8.6_pgsql`** | Debian 13 + PHP 8.6 | PDO Drivers (PgSQL, MySQL, SQLite, SQL Server via PIE, MongoDB) + **PostgreSQL** & **pgAdmin 4** containers | [README](debian13_php8.6_pgsql/README.md) |
+| **`debian13_php8.6_mariadb`** | Debian 13 + PHP 8.6 | PDO Drivers (MySQL/MariaDB, PgSQL, SQLite, SQL Server via PIE, MongoDB) + **MariaDB LTS**, **phpMyAdmin**, and **Adminer** containers | [README](debian13_php8.6_mariadb/README.md) |
 | **`debian13_php8.5_pgsql`** | Debian 13 + PHP 8.5 | PDO Drivers (PgSQL, MySQL, SQLite, SQL Server, MongoDB) + **PostgreSQL** & **pgAdmin 4** containers | [README](debian13_php8.5_pgsql/README.md) |
 | **`debian13_php8.5_mssql`** | Debian 13 + PHP 8.5 | PDO Drivers (SQL Server ODBC 18 / `sqlsrv` 5.13, PgSQL, MySQL, SQLite, MongoDB) | [README](debian13_php8.5_mssql/README.md) |
 | **`adianti_debian12_php8.2`** | Debian 12 + PHP 8.2 | Adianti template with PDO drivers (MySQL, PgSQL, SQLite, SQL Server, MongoDB) | [README](adianti_debian12_php8.2/README.md) |
