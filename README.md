@@ -36,10 +36,8 @@ Escolha a pasta que melhor atende ao seu projeto:
 | **`debian13_php8.6_mariadb`** | Debian 13 + PHP 8.6 | Drivers PDO (MySQL/MariaDB, PgSQL, SQLite, SQL Server via PIE, MongoDB) + Containers **MariaDB LTS**, **phpMyAdmin** e **Adminer** | [README](debian13_php8.6_mariadb/README.md) |
 | **`debian13_php8.5_pgsql`** | Debian 13 + PHP 8.5 | Drivers PDO (PgSQL, MySQL, SQLite, SQL Server, MongoDB) + Containers **PostgreSQL** e **pgAdmin 4** | [README](debian13_php8.5_pgsql/README.md) |
 | **`debian13_php8.5_mssql`** | Debian 13 + PHP 8.5 | Drivers PDO (SQL Server ODBC 18 / `sqlsrv` 5.13, PgSQL, MySQL, SQLite, MongoDB) | [README](debian13_php8.5_mssql/README.md) |
-| **`adianti_debian12_php8.2`** | Debian 12 + PHP 8.2 | Ambiente gabarito Adianti com drivers PDO (MySQL, PgSQL, SQLite, SQL Server, MongoDB) | [README](adianti_debian12_php8.2/README.md) |
-| **`adianti_debian12_php8.2_mariadb`** | Debian 12 + PHP 8.2 | Ambiente gabarito Adianti + Containers **MariaDB 10.11**, **phpMyAdmin** e **Adminer** | [README](adianti_debian12_php8.2_mariadb/README.md) |
 
-📦 **Versões anteriores (Debian 9, 10, 11 e PHP 7.1 a 8.2):** estão arquivadas na pasta [`old_version/`](old_version/). Veja o catálogo completo em [**docs/list_old_version.md**](docs/list_old_version.md).
+📦 **Versões anteriores (Debian 9, 10, 11, 12 e PHP 7.1 a 8.2):** estão arquivadas na pasta [`old_version/`](old_version/) (incluindo `adianti_debian12_php8.2` e `adianti_debian12_php8.2_mariadb`). Veja o catálogo completo em [**docs/list_old_version.md**](docs/list_old_version.md).
 
 ### 🚀 Como Usar
 
@@ -79,7 +77,5 @@ Tailored for projects built with:
 | **`debian13_php8.6_mariadb`** | Debian 13 + PHP 8.6 | PDO Drivers (MySQL/MariaDB, PgSQL, SQLite, SQL Server via PIE, MongoDB) + **MariaDB LTS**, **phpMyAdmin**, and **Adminer** containers | [README](debian13_php8.6_mariadb/README.md) |
 | **`debian13_php8.5_pgsql`** | Debian 13 + PHP 8.5 | PDO Drivers (PgSQL, MySQL, SQLite, SQL Server, MongoDB) + **PostgreSQL** & **pgAdmin 4** containers | [README](debian13_php8.5_pgsql/README.md) |
 | **`debian13_php8.5_mssql`** | Debian 13 + PHP 8.5 | PDO Drivers (SQL Server ODBC 18 / `sqlsrv` 5.13, PgSQL, MySQL, SQLite, MongoDB) | [README](debian13_php8.5_mssql/README.md) |
-| **`adianti_debian12_php8.2`** | Debian 12 + PHP 8.2 | Adianti template with PDO drivers (MySQL, PgSQL, SQLite, SQL Server, MongoDB) | [README](adianti_debian12_php8.2/README.md) |
-| **`adianti_debian12_php8.2_mariadb`** | Debian 12 + PHP 8.2 | Adianti template + **MariaDB 10.11**, **phpMyAdmin**, and **Adminer** containers | [README](adianti_debian12_php8.2_mariadb/README.md) |
 
-📦 **Legacy versions (Debian 9, 10, 11 and PHP 7.1 to 8.2):** archived in [`old_version/`](old_version/). See the full list in [**docs/list_old_version.md**](docs/list_old_version.md).
+📦 **Legacy versions (Debian 9, 10, 11, 12 and PHP 7.1 to 8.2):** archived in [`old_version/`](old_version/) (including `adianti_debian12_php8.2` and `adianti_debian12_php8.2_mariadb`). See the full list in [**docs/list_old_version.md**](docs/list_old_version.md).
