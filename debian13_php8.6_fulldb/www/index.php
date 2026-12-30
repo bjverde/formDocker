@@ -520,9 +520,6 @@ $generalExtensions = [
                         <a class="btn" href="info.php" target="_blank" rel="noopener">
                             Abrir info.php &rarr;
                         </a>
-                        <a class="btn btn-secondary" href="check_adianti_server.php" target="_blank" rel="noopener">
-                            Check Adianti &rarr;
-                        </a>
                     </div>
                 </div>
 

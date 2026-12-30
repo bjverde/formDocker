@@ -54,9 +54,8 @@ Todas as portas foram escolhidas para **evitar conflitos** entre os gerenciadore
 
 | Serviço | URL / Host | Usuário | Senha | Observação |
 | :--- | :--- | :--- | :--- | :--- |
-| **Apache / PHP** | [http://localhost](http://localhost) | — | — | Dashboard inicial com links para todos os bancos e projetos em `www/` |
+| **Apache / PHP** | [http://localhost](http://localhost) | — | — | Dashboard inicial com checklist PHP/Adianti, links para todos os bancos e projetos em `www/` |
 | **PHPInfo** | [http://localhost/info.php](http://localhost/info.php) | — | — | Exibe todas as extensões e diretivas do PHP |
-| **Check Adianti** | [http://localhost/check_adianti_server.php](http://localhost/check_adianti_server.php) | — | — | Verifica requisitos do Adianti Framework |
 | **Adminer** | [http://localhost:8080](http://localhost:8080) | *(do banco)* | *(do banco)* | Suporta `mariadb` e `postgres` |
 | **Mongo Express** | [http://localhost:8081](http://localhost:8081) | `admin` | `123456` | Interface web para o MongoDB |
 | **pgAdmin 4** | [http://localhost:8082](http://localhost:8082) | `user@domain.com` | `123456` | Servidor `postgres` já pré-cadastrado via `config/servers.json` |
