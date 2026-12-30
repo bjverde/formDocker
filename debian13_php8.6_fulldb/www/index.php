@@ -21,6 +21,35 @@ if (is_dir($baseDir)) {
 $phpVersion = phpversion();
 $serverSoftware = $_SERVER['SERVER_SOFTWARE'] ?? 'Apache';
 $pdoDrivers = class_exists('PDO') ? PDO::getAvailableDrivers() : [];
+
+// Extensões verificadas conforme check_adianti_server.php
+$dbExtensions = [
+    'pdo',
+    'pdo_pgsql',
+    'pdo_mysql',
+    'pdo_sqlite',
+    'sqlite3',
+    'pdo_sqlsrv',
+    'sqlsrv',
+    'mongodb',
+    'PDO_OCI',
+    'ODBC',
+];
+
+$generalExtensions = [
+    'curl',
+    'gd',
+    'json',
+    'ldap',
+    'mbstring',
+    'SimpleXML',
+    'soap',
+    'xml',
+    'xsl',
+    'zip',
+    'ssh2',
+    'xdebug',
+];
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -41,6 +70,7 @@ $pdoDrivers = class_exists('PDO') ? PDO::getAvailableDrivers() : [];
             --accent: #818cf8;
             --success: #34d399;
             --warning: #fbbf24;
+            --danger: #f87171;
         }
 
         * {
@@ -59,7 +89,7 @@ $pdoDrivers = class_exists('PDO') ? PDO::getAvailableDrivers() : [];
         }
 
         .container {
-            max-width: 1140px;
+            max-width: 1180px;
             margin: 0 auto;
         }
 
@@ -119,11 +149,23 @@ $pdoDrivers = class_exists('PDO') ? PDO::getAvailableDrivers() : [];
             font-weight: 600;
         }
 
-        .cards-grid {
+        /* Top Diagnostic Card (Full Width) */
+        .diag-section {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Bottom 3 Database Cards */
+        .db-cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 1.5rem;
             margin-bottom: 2.5rem;
+        }
+
+        @media (max-width: 980px) {
+            .db-cards-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         .card {
@@ -138,7 +180,7 @@ $pdoDrivers = class_exists('PDO') ? PDO::getAvailableDrivers() : [];
         }
 
         .card:hover {
-            transform: translateY(-3px);
+            transform: translateY(-2px);
             border-color: var(--primary);
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
         }
@@ -146,8 +188,16 @@ $pdoDrivers = class_exists('PDO') ? PDO::getAvailableDrivers() : [];
         .card-header {
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
             gap: 0.85rem;
             margin-bottom: 1rem;
+        }
+
+        .card-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
         }
 
         .card-icon {
@@ -160,6 +210,7 @@ $pdoDrivers = class_exists('PDO') ? PDO::getAvailableDrivers() : [];
             align-items: center;
             justify-content: center;
             font-size: 1.35rem;
+            flex-shrink: 0;
         }
 
         .card-title {
@@ -167,10 +218,99 @@ $pdoDrivers = class_exists('PDO') ? PDO::getAvailableDrivers() : [];
             font-weight: 600;
         }
 
-        .card-desc {
+        .card-subtitle {
             color: var(--text-muted);
-            font-size: 0.9rem;
+            font-size: 0.84rem;
+        }
+
+        .card-subtitle a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .card-subtitle a:hover {
+            text-decoration: underline;
+        }
+
+        /* Checklist Adianti inside Diagnostic Card */
+        .diag-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.65rem 1rem;
             margin-bottom: 1.15rem;
+            font-size: 0.86rem;
+        }
+
+        .diag-meta strong {
+            color: var(--primary);
+        }
+
+        .ext-groups {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        @media (max-width: 820px) {
+            .ext-groups {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ext-box {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .ext-box-title {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ext-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.45rem 0.75rem;
+        }
+
+        .ext-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            padding: 0.25rem 0.45rem;
+            border-radius: 6px;
+            background: rgba(30, 41, 59, 0.55);
+        }
+
+        .ext-item code {
+            font-family: Consolas, monospace;
+            color: var(--text);
+        }
+
+        .ext-ok {
+            color: var(--success);
+            font-weight: 600;
+            font-size: 0.76rem;
+        }
+
+        .ext-missing {
+            color: var(--danger);
+            font-weight: 600;
+            font-size: 0.76rem;
         }
 
         .credentials-box {
@@ -219,13 +359,14 @@ $pdoDrivers = class_exists('PDO') ? PDO::getAvailableDrivers() : [];
             gap: 0.45rem;
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.88rem;
-            padding: 0.68rem 1rem;
+            font-size: 0.86rem;
+            padding: 0.62rem 1rem;
             border-radius: 10px;
             background: linear-gradient(135deg, var(--primary-dark), var(--accent));
             color: #fff;
             transition: opacity 0.2s ease;
             text-align: center;
+            white-space: nowrap;
         }
 
         .btn:hover {
@@ -362,34 +503,85 @@ $pdoDrivers = class_exists('PDO') ? PDO::getAvailableDrivers() : [];
             </div>
         </header>
 
-        <section class="cards-grid">
-            <!-- Card Diagnóstico PHP & Adianti -->
+        <!-- Linha 1: Diagnóstico PHP & Adianti (Largura Total) -->
+        <section class="diag-section">
             <div class="card">
-                <div>
-                    <div class="card-header">
+                <div class="card-header">
+                    <div class="card-header-left">
                         <div class="card-icon">🐘</div>
-                        <div class="card-title">Diagnóstico PHP &amp; Adianti</div>
+                        <div>
+                            <div class="card-title">Diagnóstico PHP &amp; Adianti (CheckList do Servidor)</div>
+                            <div class="card-subtitle">
+                                Baseado no artigo <a href="https://www.adianti.com.br/forum/pt/view_7397?preparando-um-servidor-gabarito-para-o-adianti-framework-com-ubuntu-2204-e-php-81" target="_blank" rel="noopener">Preparando um servidor gabarito para o Adianti Framework</a> (Pablo Dall'Oglio)
+                            </div>
+                        </div>
                     </div>
-                    <p class="card-desc">
-                        Consulte as configurações ativas do PHP <?= htmlspecialchars($phpVersion) ?>, diretivas do <code>php.ini</code>, módulos do Apache e requisitos do Adianti Framework.
-                    </p>
+                    <div class="btn-group">
+                        <a class="btn" href="info.php" target="_blank" rel="noopener">
+                            Abrir info.php &rarr;
+                        </a>
+                        <a class="btn btn-secondary" href="check_adianti_server.php" target="_blank" rel="noopener">
+                            Check Adianti &rarr;
+                        </a>
+                    </div>
                 </div>
-                <div class="btn-group">
-                    <a class="btn" href="info.php" target="_blank" rel="noopener">
-                        info.php &rarr;
-                    </a>
-                    <a class="btn btn-secondary" href="check_adianti_server.php" target="_blank" rel="noopener">
-                        Check Adianti &rarr;
-                    </a>
+
+                <div class="diag-meta">
+                    <span>Versão Atual do PHP: <strong><?= htmlspecialchars($phpVersion) ?></strong></span>
+                    <span>Sistema Operacional: <strong><?= htmlspecialchars(PHP_OS) ?></strong></span>
+                    <span>Servidor Web: <strong><?= htmlspecialchars($serverSoftware) ?></strong></span>
+                </div>
+
+                <div class="ext-groups">
+                    <!-- Extensões de Banco de Dados -->
+                    <div class="ext-box">
+                        <div class="ext-box-title">
+                            <span>Extensões PHP — Banco de Dados</span>
+                        </div>
+                        <div class="ext-grid">
+                            <?php foreach ($dbExtensions as $ext): ?>
+                                <?php $loaded = extension_loaded($ext); ?>
+                                <div class="ext-item">
+                                    <code><?= htmlspecialchars($ext) ?></code>
+                                    <span class="<?= $loaded ? 'ext-ok' : 'ext-missing' ?>">
+                                        <?= $loaded ? '✔ Instalada' : '✖ Não instalada' ?>
+                                    </span>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+
+                    <!-- Extensões Gerais -->
+                    <div class="ext-box">
+                        <div class="ext-box-title">
+                            <span>Extensões PHP — Gerais</span>
+                        </div>
+                        <div class="ext-grid">
+                            <?php foreach ($generalExtensions as $ext): ?>
+                                <?php $loaded = extension_loaded($ext); ?>
+                                <div class="ext-item">
+                                    <code><?= htmlspecialchars($ext) ?></code>
+                                    <span class="<?= $loaded ? 'ext-ok' : 'ext-missing' ?>">
+                                        <?= $loaded ? '✔ Instalada' : '✖ Não instalada' ?>
+                                    </span>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
 
+        <!-- Linha 2: 3 Caixas dos Bancos de Dados -->
+        <section class="db-cards-grid">
             <!-- Card PostgreSQL & pgAdmin -->
             <div class="card">
                 <div>
                     <div class="card-header">
-                        <div class="card-icon">🐘</div>
-                        <div class="card-title">PostgreSQL &amp; pgAdmin 4</div>
+                        <div class="card-header-left">
+                            <div class="card-icon">🐘</div>
+                            <div class="card-title">PostgreSQL &amp; pgAdmin 4</div>
+                        </div>
                     </div>
                     <div class="credentials-box">
                         <div class="cred-row">
@@ -418,8 +610,10 @@ $pdoDrivers = class_exists('PDO') ? PDO::getAvailableDrivers() : [];
             <div class="card">
                 <div>
                     <div class="card-header">
-                        <div class="card-icon">🗄️</div>
-                        <div class="card-title">MariaDB, phpMyAdmin &amp; Adminer</div>
+                        <div class="card-header-left">
+                            <div class="card-icon">🗄️</div>
+                            <div class="card-title">MariaDB, phpMyAdmin &amp; Adminer</div>
+                        </div>
                     </div>
                     <div class="credentials-box">
                         <div class="cred-row">
@@ -453,8 +647,10 @@ $pdoDrivers = class_exists('PDO') ? PDO::getAvailableDrivers() : [];
             <div class="card">
                 <div>
                     <div class="card-header">
-                        <div class="card-icon">🍃</div>
-                        <div class="card-title">MongoDB &amp; Mongo Express</div>
+                        <div class="card-header-left">
+                            <div class="card-icon">🍃</div>
+                            <div class="card-title">MongoDB &amp; Mongo Express</div>
+                        </div>
                     </div>
                     <div class="credentials-box">
                         <div class="cred-row">
